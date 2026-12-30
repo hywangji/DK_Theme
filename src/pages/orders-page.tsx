@@ -213,6 +213,11 @@ export function OrdersPage() {
       setPaymentDialogOpen(false)
       void queryClient.invalidateQueries({ queryKey: ['orders'] })
       void queryClient.invalidateQueries({ queryKey: ['order-detail', variables.trade_no] })
+      if (checkoutUrl === true) {
+        toast.success('支付成功')
+        window.dispatchEvent(new Event('order-gift-paid'))
+        return
+      }
       if (checkoutUrl) {
         toast.success('正在跳转支付')
         window.location.assign(checkoutUrl)

@@ -1,6 +1,7 @@
 import { Separator } from "@/components/ui/separator"
 import { SidebarTrigger } from "@/components/ui/sidebar"
 import { ThemeToggle } from '@/components/theme-toggle'
+import { OrderGift } from '@/components/order-gift'
 import { appConfig } from '@/lib/config'
 
 export function SiteHeader() {
@@ -9,10 +10,11 @@ export function SiteHeader() {
       <div className="flex w-full items-center gap-2 px-4 lg:px-6">
         <SidebarTrigger className="-ml-1" />
         <Separator orientation="vertical" className="mx-2 data-[orientation=vertical]:h-4" />
-        <div>
-          <h1 className="text-base font-medium">{appConfig.appName}</h1>
+        <div className="min-w-0">
+          <h1 className="truncate text-base font-medium">{appConfig.appName}</h1>
         </div>
         <div className="ml-auto flex items-center gap-2">
+          <OrderGift />
           <ThemeToggle />
         </div>
       </div>

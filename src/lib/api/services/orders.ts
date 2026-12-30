@@ -67,7 +67,8 @@ export async function checkoutOrder(payload: CheckoutOrderPayload) {
   if (appConfig.enableMock) {
     return 'https://example.com/mock-checkout';
   }
-  const response = await apiClient.post<ApiEnvelope<CheckoutOrderResponse>>('/api/v1/user/order/checkout', payload);
+  const response = await apiClient.post<ApiEnvelope<CheckoutOrderResponse | boolean> & { type?: number }>('/api/v1/user/order/checkout', payload);
+  if (typeof response.data.data === 'boolean') return response.data.type === -1 && response.data.data ? true : '';
   return normalizeCheckoutUrl(response.data.data);
 }
 
